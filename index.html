@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nabídka spolupráce – dh architekti</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:"Host Grotesk";font-style:normal;font-weight:300 800;font-display:block;
+  src:url(fonts/host-grotesk-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Host Grotesk";font-style:normal;font-weight:300 800;font-display:block;
+  src:url(fonts/host-grotesk-latin-wght-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#e7e7e7;overflow:hidden;font-family:"Host Grotesk",system-ui,sans-serif;color:#0b0b0b;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#e7e7e7}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility 0s linear .7s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility 0s}
+.logo{position:absolute;right:96px;top:88px;width:172px;height:auto}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:0s}
+.active .reveal{opacity:1;transform:none;transition-delay:calc(.25s + var(--i,0)*.12s)}
+h1{position:absolute;left:662px;top:446px;font-weight:500;font-size:78px;line-height:1.08;letter-spacing:-.018em}
+.blocks{position:absolute;left:662px;top:722px;display:flex;gap:64px}
+.block{width:340px;padding-top:18px;border-top:1.5px solid rgba(11,11,11,.85)}
+.block b{display:block;font-weight:600;font-size:23px;letter-spacing:-.005em;margin-bottom:12px}
+.block p{font-weight:400;font-size:21px;line-height:1.42;color:#4a4a4a}
+.contact{position:absolute;left:662px;top:612px;font-weight:500;font-size:44px;line-height:1.3;letter-spacing:-.012em}
+.contact a{color:inherit;text-decoration:none;display:block}
+.contact small{display:block;font-weight:400;font-size:21px;color:#4a4a4a;letter-spacing:0;margin-bottom:26px}
+#s3 h1{top:432px}
+/* slide 2 */
+#s2 img.bg{position:absolute;left:-7.6px;top:0;width:1935.2px;height:1080px;display:block}
+#newwrap{position:absolute;inset:0;clip-path:inset(0 100% 0 0);will-change:clip-path}
+#line{position:absolute;top:0;left:0;width:3px;height:1080px;background:#fff;mix-blend-mode:difference;opacity:0;will-change:transform}
+#dim{position:absolute;inset:0;background:rgba(231,231,231,.93);opacity:0}
+.card{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;opacity:0;will-change:transform,opacity;background:#fff}
+.card img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#reel{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;opacity:0;background:#000;will-change:transform,opacity}
+#reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#cursor{position:absolute;left:0;top:0;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(15,15,15,.16);border:2px solid rgba(15,15,15,.32);opacity:0;will-change:transform,opacity}
+#ripple{position:absolute;left:0;top:0;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:2px solid rgba(15,15,15,.35);opacity:0}
+#count{position:absolute;right:96px;bottom:64px;font-size:15px;font-weight:500;letter-spacing:.06em;color:#8a8a8a;font-variant-numeric:tabular-nums;z-index:20}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide" id="s1">
+    <img class="logo reveal" src="img/logo.png" alt="dh architekti" style="--i:4">
+    <h1 class="reveal" style="--i:0">Nabídka<br>spolupráce</h1>
+    <div class="blocks">
+      <div class="block reveal" style="--i:2"><b>Brand refresh</b><p>Z loga, které už máte, vytvořím celou komunikaci – jednotný vzhled profilu, příspěvků i příběhů.</p></div>
+      <div class="block reveal" style="--i:3"><b>Správa sociálních sítí</b><p>Aktivně se postarám o vaše mediální výstupy – tvorba obsahu, pravidelné příspěvky a reels.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="s2">
+    <img class="bg" src="img/old.webp" alt="">
+    <div id="newwrap"><img class="bg" src="img/new.webp" alt=""></div>
+    <div id="line"></div>
+    <div id="dim"></div>
+    <div id="cards"></div>
+    <div id="reel"><video id="vid" src="video/reel.mp4" playsinline preload="auto"></video></div>
+    <div id="ripple"></div>
+    <div id="cursor"></div>
+  </section>
+
+  <section class="slide" id="s3">
+    <img class="logo reveal" src="img/logo.png" alt="dh architekti" style="--i:3">
+    <h1 class="reveal" style="--i:0">Kontakty</h1>
+    <div class="contact">
+      <a class="reveal" style="--i:1" href="mailto:matej.planansky@gmail.com">matej.planansky@gmail.com</a>
+      <a class="reveal" style="--i:2" href="tel:+420734682559">+420 734 682 559</a>
+    </div>
+  </section>
+
+  <div id="count"></div>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const slides=[$('s1'),$('s2'),$('s3')];
+const N=slides.length;
+const TEST=/[?&]test/.test(location.search);
+
+/* ---------- měřítko ---------- */
+function fit(){
+  const s=Math.min(innerWidth/1920,innerHeight/1080);
+  stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;
+}
+addEventListener('resize',fit);fit();
+
+/* ---------- easing ---------- */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const E=x=>x*x*x*(x*(x*6-15)+10);            // smootherstep
+const lerp=(a,b,p)=>a+(b-a)*p;
+
+/* ---------- geometrie slide 2 ---------- */
+const K=1080/1523, OX=-7.6;
+const tile=(x,y,w,h)=>({x:x*K+OX,y:y*K,w:w*K,h:h*K});
+const T1=tile(999,1218,241,300), T2=tile(1245,1218,240,300), T3=tile(1490,1218,240,300);
+const CW=640, CH=800, CEN={x:(1920-CW)/2,y:(1080-CH)/2,w:CW,h:CH};
+const RW=292, RH=365, GAP=20, NC=6, RX0=(1920-(NC*RW+(NC-1)*GAP))/2, RY=(1080-RH)/2;
+const ROW=i=>({x:RX0+i*(RW+GAP),y:RY,w:RW,h:RH});
+const REEL_T=T2, REEL_C={x:(1920-517.5)/2,y:80,w:517.5,h:920};
+
+const cardsEl=$('cards'); const cards=[];
+for(let i=0;i<NC;i++){
+  const d=document.createElement('div');d.className='card';d.style.zIndex=20-i;
+  const im=document.createElement('img');im.src=`img/c${i+1}.webp`;im.alt='';d.appendChild(im);
+  cardsEl.appendChild(d);cards.push(d);
+}
+function place(el,r,opacity,radius){
+  el.style.width=r.w+'px';el.style.height=r.h+'px';
+  el.style.transform=`translate3d(${r.x}px,${r.y}px,0)`;
+  el.style.opacity=opacity;el.style.borderRadius=radius+'px';
+}
+const mix=(a,b,p)=>({x:lerp(a.x,b.x,p),y:lerp(a.y,b.y,p),w:lerp(a.w,b.w,p),h:lerp(a.h,b.h,p)});
+
+/* časová osa slide 2 (s) */
+const TL={
+  wipe0:3.2, wipe1:5.0,
+  exp0:7.4, exp1:8.7,
+  spr0:9.7, sprStep:.09, sprDur:.95,
+  ret0:12.2, retStep:.09, retDur:.95,
+  back0:14.6, back1:15.8,
+  cur0:16.2, cur1:17.3, click:17.3,
+  reel0:17.55, reel1:18.8, play:17.9
+};
+const vid=$('vid');
+const shadow='0 40px 90px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08)';
+
+function render2(t){
+  /* 1) čára + odhalení nového profilu */
+  const w=E(seg(t,TL.wipe0,TL.wipe1));
+  const lx=lerp(-6,1926,w);
+  $('newwrap').style.clipPath=`inset(0 ${Math.max(0,100-lx/19.2)}% 0 0)`;
+  const line=$('line');
+  line.style.transform=`translate3d(${lx-1}px,0,0)`;
+  line.style.opacity=(t>TL.wipe0-.15&&t<TL.wipe1+.15)?1:0;
+
+  /* 2) karusel: tile -> střed -> rozjezd -> zpět -> tile */
+  const ex=E(seg(t,TL.exp0,TL.exp1));
+  const bk=E(seg(t,TL.back0,TL.back1));
+  const base=bk>0?mix(CEN,T3,bk):mix(T3,CEN,ex);
+  const dimK=(bk>0)?1-bk:ex;
+  const radC=(bk>0)?lerp(10,0,bk):lerp(0,10,ex);
+  let dimTotal=dimK;
+  for(let i=0;i<NC;i++){
+    const c=cards[i];
+    if(i===0){
+      let r=base,op=(t>=TL.exp0-.02&&t<TL.back1+.05)?1:0;
+      const sp=E(seg(t,TL.spr0,TL.spr0+TL.sprDur));
+      const rt=E(seg(t,TL.ret0+(NC-1-0)*TL.retStep,TL.ret0+(NC-1-0)*TL.retStep+TL.retDur));
+      if(t>=TL.spr0&&t<TL.back0){
+        const k=Math.min(sp,1)*(1-rt);
+        r=mix(CEN,ROW(0),k);
+      }
+      place(c,r,op,t>=TL.exp0?radC:0);
+      c.style.boxShadow=op&&dimK>.02?shadow:'none';
+    }else{
+      const s0=TL.spr0+i*TL.sprStep, r0=TL.ret0+(NC-1-i)*TL.retStep;
+      const sp=E(seg(t,s0,s0+TL.sprDur)), rt=E(seg(t,r0,r0+TL.retDur));
+      const k=sp*(1-rt);
+      const vis=t>=s0&&t<r0+TL.retDur;
+      const fade=cl(k*5);
+      place(c,mix(CEN,ROW(i),k),vis?fade:0,10);
+      c.style.boxShadow=shadow;
+    }
+  }
+  $('dim').style.opacity=dimTotal;
+
+  /* 3) kurzor + klik + reel */
+  const cur=$('cursor'),rip=$('ripple');
+  const tc={x:T2.x+T2.w/2,y:T2.y+T2.h/2};
+  const mv=E(seg(t,TL.cur0,TL.cur1));
+  const cx=lerp(1560,tc.x,mv), cy=lerp(1030,tc.y,mv);
+  const inA=seg(t,TL.cur0,TL.cur0+.35);
+  const outA=1-seg(t,TL.click+.35,TL.click+.8);
+  const press=seg(t,TL.click-.06,TL.click+.04)-seg(t,TL.click+.04,TL.click+.22);
+  cur.style.opacity=Math.min(inA,outA)*(t>=TL.cur0?1:0);
+  cur.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${1-.16*press})`;
+  const rp=seg(t,TL.click,TL.click+.6);
+  rip.style.opacity=(rp>0&&rp<1)?(1-rp)*.9:0;
+  rip.style.transform=`translate3d(${tc.x}px,${tc.y}px,0) scale(${1+rp*1.7})`;
+
+  const rl=E(seg(t,TL.reel0,TL.reel1));
+  const reel=$('reel');
+  const rr=mix(REEL_T,REEL_C,rl);
+  reel.style.width=rr.w+'px';reel.style.height=rr.h+'px';
+  reel.style.transform=`translate3d(${rr.x}px,${rr.y}px,0)`;
+  reel.style.opacity=t>=TL.reel0?cl(rl*6):0;
+  reel.style.borderRadius=lerp(0,18,rl)+'px';
+  reel.style.boxShadow=rl>.02?shadow:'none';
+  if(t>=TL.reel0) $('dim').style.opacity=Math.max(dimTotal,rl);
+}
+
+/* ---------- přehrávání slide 2 ---------- */
+let t0=0,raf=0,running=false,playing=false;
+function loop(now){
+  if(!running)return;
+  const t=(now-t0)/1000;
+  render2(t);
+  if(t>=TL.play&&!playing){
+    playing=true;
+    vid.currentTime=0;vid.muted=false;
+    const p=vid.play();
+    if(p&&p.catch)p.catch(()=>{vid.muted=true;vid.play().catch(()=>{});});
+  }
+  raf=requestAnimationFrame(loop);
+}
+function start2(){
+  stop2();running=true;playing=false;t0=performance.now();
+  raf=requestAnimationFrame(loop);
+}
+function stop2(){
+  running=false;cancelAnimationFrame(raf);
+  try{vid.pause();vid.currentTime=0;}catch(e){}
+  playing=false;render2(-1);
+}
+render2(-1);
+
+/* ---------- navigace ---------- */
+let cur=-1;
+function go(n,fromHash){
+  n=Math.max(0,Math.min(N-1,n));
+  if(n===cur)return;
+  if(cur===1)stop2();
+  cur=n;
+  slides.forEach((s,i)=>s.classList.toggle('active',i===n));
+  $('count').textContent=String(n+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+  if(!fromHash&&location.hash!=='#'+(n+1))history.replaceState(null,'','#'+(n+1));
+  if(n===1&&!TEST)setTimeout(()=>{if(cur===1)start2();},350);
+}
+const fromHash=()=>{const m=location.hash.match(/#(\d+)/);return m?parseInt(m[1],10)-1:0;};
+addEventListener('hashchange',()=>go(fromHash(),true));
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1);}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+});
+addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  go(e.clientX<innerWidth*.22?cur-1:cur+1);
+});
+let sx=null;
+addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{
+  if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));
+},{passive:true});
+
+/* pro kontrolní snímky */
+window.__render2=render2;window.__go=go;window.__TL=TL;window.__vid=vid;
+const boot=()=>go(fromHash(),true);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);
+})();
+</script>
+</body>
+</html>
