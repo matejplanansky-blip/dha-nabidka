@@ -208,6 +208,7 @@ function loop(now){
   if(!running)return;
   const t=(now-t0)/1000;
   render2(t);
+  if(playing&&endT===null&&vid.duration&&(vid.ended||vid.currentTime>=vid.duration-0.1))endT=t;
   if(t>=TL.play&&!playing){
     playing=true;
     vid.currentTime=0;vid.muted=false;
