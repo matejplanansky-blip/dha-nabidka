@@ -202,108 +202,6 @@ function render2(t){
   if(t>=TL.reel0) $('dim').style.opacity=Math.max(dimTotal,rl)*(1-fo);
 }
 
-
-/* ---------- jemný sound design (Web Audio, bez souborů) ---------- */
-let actx=null,master=null,muted=false;
-function unlockAudio(){
-  try{
-    if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();}
-    if(actx.state==='suspended')actx.resume();
-  }catch(e){}
-}
-function noiseBuf(ctx){
-  const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
-  let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=l*.82+w*.18;d[i]=l*3.2;}   // jemně „měkký“ šum
-  return b;
-}
-const NOTES=[523.25,587.33,659.25,783.99,880,987.77];
-function sfxSchedule(ctx,out,b){
-  const nb=noiseBuf(ctx);
-  const curve=(fn,n=64)=>{const a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=fn(i/(n-1));return a;};
-  const bell=x=>Math.pow(Math.sin(Math.PI*x),1.6);
-  /* měkké „swoosh“: filtrovaný šum, střed pásma jede po křivce smootherstep */
-  function whoosh(t,dur,f0,f1,peak,Q=.9){
-    const src=ctx.createBufferSource();src.buffer=nb;src.loop=true;
-    const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=Q;
-    bp.frequency.setValueCurveAtTime(curve(x=>f0*Math.pow(f1/f0,E(x))),b+t,dur);
-    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;
-    const g=ctx.createGain();g.gain.setValueAtTime(0,b+t);
-    g.gain.setValueCurveAtTime(curve(x=>peak*bell(x)),b+t,dur);
-    src.connect(bp);bp.connect(lp);lp.connect(g);g.connect(out);
-    src.start(b+t,Math.random()*.5);src.stop(b+t+dur+.05);
-  }
-  /* jemné „sklíčko“: sinus + tichá oktáva, měkký nástup, krátký dozvuk */
-  function tick(t,f,peak,dec=.32){
-    for(const [m,k] of [[1,1],[2,.22]]){
-      const o=ctx.createOscillator();o.type='sine';o.frequency.value=f*m;
-      const g=ctx.createGain();
-      g.gain.setValueAtTime(0,b+t);
-      g.gain.linearRampToValueAtTime(peak*k,b+t+.008);
-      g.gain.exponentialRampToValueAtTime(.0001,b+t+dec);
-      o.connect(g);g.connect(out);o.start(b+t);o.stop(b+t+dec+.05);
-    }
-  }
-  /* měkké „tuk“ (klik, dosednutí) */
-  function thump(t,f0,f1,peak,dur=.16){
-    const o=ctx.createOscillator();o.type='sine';
-    o.frequency.setValueAtTime(f0,b+t);o.frequency.exponentialRampToValueAtTime(f1,b+t+dur);
-    const g=ctx.createGain();g.gain.setValueAtTime(0,b+t);
-    g.gain.linearRampToValueAtTime(peak,b+t+.006);
-    g.gain.exponentialRampToValueAtTime(.0001,b+t+dur);
-    o.connect(g);g.connect(out);o.start(b+t);o.stop(b+t+dur+.05);
-  }
-  function click(t,peak){
-    const src=ctx.createBufferSource();src.buffer=nb;
-    const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;
-    const g=ctx.createGain();g.gain.setValueAtTime(peak,b+t);g.gain.exponentialRampToValueAtTime(.0001,b+t+.03);
-    src.connect(hp);hp.connect(g);g.connect(out);src.start(b+t,.3);src.stop(b+t+.05);
-  }
-  /* 1) telefon vyjíždí zespodu + měkké dosednutí */
-  whoosh(TL.rise0,TL.rise1-TL.rise0,220,950,.12,.7);
-  thump(TL.rise1-.05,95,52,.14,.22);
-  /* 2) čára přejíždí zleva doprava */
-  whoosh(TL.wipe0,TL.wipe1-TL.wipe0,450,4200,.10,1.1);
-  /* 3) post se zvětší do středu */
-  whoosh(TL.exp0,TL.exp1-TL.exp0,300,1000,.08,.8);
-  tick(TL.exp0+.02,392,.05,.28);
-  tick(TL.exp1-.04,523.25,.035,.3);
-  /* 4) karusel se rozjíždí – drobné tóny po jednom */
-  whoosh(TL.spr0,1.35,380,2300,.085,.8);
-  for(let i=0;i<6;i++)tick(TL.spr0+i*TL.sprStep+.12,NOTES[i],.04,.36);
-  /* 5) karty se skládají zpět – tóny sestupně, tišeji */
-  whoosh(TL.ret0,1.35,2200,380,.065,.8);
-  for(let i=0;i<6;i++)tick(TL.ret0+i*TL.retStep+.5,NOTES[5-i]/2,.03,.3);
-  thump(TL.ret0+5*TL.retStep+TL.retDur-.12,120,60,.07,.2);
-  /* 6) zmizení karet */
-  whoosh(TL.fade0,TL.fade1-TL.fade0+.2,2600,700,.035,.9);
-  /* 7) klik na reel – měkké „tuk“ */
-  thump(TL.click,200,78,.24,.15);
-  click(TL.click,.05);
-  /* 8) reel se zvětší */
-  whoosh(TL.reel0,TL.reel1-TL.reel0,320,1500,.065,.8);
-}
-let sfxMaster=null;
-function sfxStart(){
-  if(muted||!actx||actx.state!=='running')return;
-  sfxStop(true);
-  sfxMaster=actx.createGain();sfxMaster.gain.value=1.6;
-  const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;
-  sfxMaster.connect(lp);lp.connect(actx.destination);
-  sfxSchedule(actx,sfxMaster,actx.currentTime+.02);
-}
-function sfxStop(now){
-  if(!sfxMaster||!actx)return;
-  const m=sfxMaster;sfxMaster=null;
-  try{m.gain.cancelScheduledValues(actx.currentTime);m.gain.setTargetAtTime(0,actx.currentTime,now?.01:.05);}catch(e){}
-  setTimeout(()=>{try{m.disconnect();}catch(e){}},600);
-}
-window.__sfxRender=async function(){
-  const sr=44100,len=22,oc=new OfflineAudioContext(1,sr*len,sr);
-  const m=oc.createGain();m.gain.value=1.6;m.connect(oc.destination);
-  sfxSchedule(oc,m,0);
-  const buf=await oc.startRendering();return buf.getChannelData(0);
-};
-
 /* ---------- přehrávání slide 2 ---------- */
 let t0=0,raf=0,running=false,playing=false;
 function loop(now){
@@ -321,11 +219,10 @@ function loop(now){
 }
 vid.addEventListener('ended',()=>{if(running)endT=(performance.now()-t0)/1000;});
 function start2(){
-  stop2();running=true;playing=false;endT=null;t0=performance.now();sfxStart();
+  stop2();running=true;playing=false;endT=null;t0=performance.now();
   raf=requestAnimationFrame(loop);
 }
 function stop2(){
-  sfxStop();
   running=false;cancelAnimationFrame(raf);
   try{vid.pause();vid.currentTime=0;}catch(e){}
   playing=false;endT=null;
@@ -350,21 +247,18 @@ addEventListener('hashchange',()=>go(fromHash(),true));
 addEventListener('popstate',()=>go(fromHash(),true));
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
-  unlockAudio();
   const k=e.key,c=e.keyCode;
   if(k==='ArrowRight'||k==='Right'||c===39||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(cur+1);}
   else if(k==='ArrowLeft'||k==='Left'||c===37||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(cur-1);}
-  else if(k==='m'||k==='M'){muted=!muted;if(muted)sfxStop(true);}
   else if(k==='Home')go(0);else if(k==='End')go(N-1);
   else if(k==='f'||k==='F'){const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen();}
 },true);
 addEventListener('click',e=>{
-  unlockAudio();
   if(e.target.closest('a,button'))return;
   go(e.clientX<innerWidth*.22?cur-1:cur+1);
 });
 let sx=null;
-addEventListener('touchstart',e=>{unlockAudio();sx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
 addEventListener('touchend',e=>{
   if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
   if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));
