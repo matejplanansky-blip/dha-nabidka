@@ -139,6 +139,7 @@ const TL={
   reel0:13.95, reel1:15.2, play:14.3
 };
 const vid=$('vid');
+let endT=null;   /* čas (s) kdy video dohrálo -> reel a pozadí zmizí */
 const shadow='0 40px 90px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08)';
 
 function render2(t){
@@ -194,10 +195,11 @@ function render2(t){
   const rr=mix(REEL_T,REEL_C,rl);
   reel.style.width=rr.w+'px';reel.style.height=rr.h+'px';
   reel.style.transform=`translate3d(${rr.x}px,${rr.y}px,0)`;
-  reel.style.opacity=t>=TL.reel0?cl(rl*6):0;
+  const fo=endT===null?0:E(seg(t,endT+.5,endT+1.5));
+  reel.style.opacity=t>=TL.reel0?cl(rl*6)*(1-fo):0;
   reel.style.borderRadius=lerp(0,18,rl)+'px';
-  reel.style.boxShadow=rl>.02?shadow:'none';
-  if(t>=TL.reel0) $('dim').style.opacity=Math.max(dimTotal,rl);
+  reel.style.boxShadow=(rl>.02&&fo<.98)?shadow:'none';
+  if(t>=TL.reel0) $('dim').style.opacity=Math.max(dimTotal,rl)*(1-fo);
 }
 
 /* ---------- přehrávání slide 2 ---------- */
@@ -214,14 +216,15 @@ function loop(now){
   }
   raf=requestAnimationFrame(loop);
 }
+vid.addEventListener('ended',()=>{if(running)endT=(performance.now()-t0)/1000;});
 function start2(){
-  stop2();running=true;playing=false;t0=performance.now();
+  stop2();running=true;playing=false;endT=null;t0=performance.now();
   raf=requestAnimationFrame(loop);
 }
 function stop2(){
   running=false;cancelAnimationFrame(raf);
   try{vid.pause();vid.currentTime=0;}catch(e){}
-  playing=false;
+  playing=false;endT=null;
   setTimeout(()=>{if(!running)render2(-1);},800);
 }
 render2(-1);
@@ -261,7 +264,7 @@ addEventListener('touchend',e=>{
 },{passive:true});
 
 /* pro kontrolní snímky */
-window.__render2=render2;window.__go=go;window.__TL=TL;window.__vid=vid;
+window.__render2=render2;window.__go=go;window.__TL=TL;window.__vid=vid;window.__setEnd=v=>{endT=v;};
 const boot=()=>go(fromHash(),true);
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);
 })();
