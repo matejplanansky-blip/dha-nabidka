@@ -133,10 +133,9 @@ const TL={
   wipe0:1.9, wipe1:3.7,
   exp0:5.3, exp1:6.6,
   spr0:7.6, sprStep:.09, sprDur:.95,
-  ret0:10.1, retStep:.09, retDur:.95,
-  back0:12.5, back1:13.7,
-  cur0:14.1, cur1:15.2, click:15.2,
-  reel0:15.45, reel1:16.7, play:15.8
+  fade0:10.0, fade1:11.2,
+  cur0:11.5, cur1:12.6, click:12.6,
+  reel0:12.85, reel1:14.1, play:13.2
 };
 const vid=$('vid');
 const shadow='0 40px 90px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08)';
@@ -152,32 +151,23 @@ function render2(t){
   line.style.transform=`translate3d(${lx-1}px,0,0)`;
   line.style.opacity=(t>TL.wipe0-.15&&t<TL.wipe1+.15)?1:0;
 
-  /* 2) karusel: tile -> střed -> rozjezd -> zpět -> tile */
+  /* 2) karusel: tile -> střed -> rozjezd -> plynule zmizí (nevrací se do telefonu) */
   const ex=E(seg(t,TL.exp0,TL.exp1));
-  const bk=E(seg(t,TL.back0,TL.back1));
-  const base=bk>0?mix(CEN,T3,bk):mix(T3,CEN,ex);
-  const dimK=(bk>0)?1-bk:ex;
-  const radC=(bk>0)?lerp(10,0,bk):lerp(0,10,ex);
-  let dimTotal=dimK;
+  const fd=E(seg(t,TL.fade0,TL.fade1));
+  const radC=lerp(0,10,ex);
+  const dimTotal=ex*(1-fd);
   for(let i=0;i<NC;i++){
     const c=cards[i];
+    const s0=TL.spr0+i*TL.sprStep;
+    const sp=E(seg(t,s0,s0+TL.sprDur));
     if(i===0){
-      let r=base,op=(t>=TL.exp0-.02&&t<TL.back1+.05)?1:0;
-      const sp=E(seg(t,TL.spr0,TL.spr0+TL.sprDur));
-      const rt=E(seg(t,TL.ret0+(NC-1-0)*TL.retStep,TL.ret0+(NC-1-0)*TL.retStep+TL.retDur));
-      if(t>=TL.spr0&&t<TL.back0){
-        const k=Math.min(sp,1)*(1-rt);
-        r=mix(CEN,ROW(0),k);
-      }
+      const op=(t>=TL.exp0-.02&&t<TL.fade1+.02)?1-fd:0;
+      const r=t>=TL.spr0?mix(CEN,ROW(0),E(seg(t,TL.spr0,TL.spr0+TL.sprDur))):mix(T3,CEN,ex);
       place(c,r,op,t>=TL.exp0?radC:0);
-      c.style.boxShadow=op&&dimK>.02?shadow:'none';
+      c.style.boxShadow=op&&ex>.02?shadow:'none';
     }else{
-      const s0=TL.spr0+i*TL.sprStep, r0=TL.ret0+(NC-1-i)*TL.retStep;
-      const sp=E(seg(t,s0,s0+TL.sprDur)), rt=E(seg(t,r0,r0+TL.retDur));
-      const k=sp*(1-rt);
-      const vis=t>=s0&&t<r0+TL.retDur;
-      const fade=cl(k*5);
-      place(c,mix(CEN,ROW(i),k),vis?fade:0,10);
+      const vis=t>=s0&&t<TL.fade1+.02;
+      place(c,mix(CEN,ROW(i),sp),vis?cl(sp*5)*(1-fd):0,10);
       c.style.boxShadow=shadow;
     }
   }
