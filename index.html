@@ -129,14 +129,14 @@ const mix=(a,b,p)=>({x:lerp(a.x,b.x,p),y:lerp(a.y,b.y,p),w:lerp(a.w,b.w,p),h:ler
 
 /* časová osa slide 2 (s) */
 const TL={
-  rise0:0, rise1:1.35,
-  wipe0:1.9, wipe1:3.7,
-  exp0:5.3, exp1:6.6,
-  spr0:7.6, sprStep:.09, sprDur:.95,
-  ret0:10.0, retStep:.09, retDur:.95,
-  fade0:11.45, fade1:12.35,
-  cur0:12.6, cur1:13.7, click:13.7,
-  reel0:13.95, reel1:15.2, play:14.3
+  rise0:0, rise1:1.2,
+  wipe0:1.5, wipe1:3.1,
+  exp0:4.1, exp1:5.2,
+  spr0:5.5, sprStep:.09, sprDur:.95,
+  ret0:7.7, retStep:.09, retDur:.95,
+  fade0:9.15, fade1:9.9,
+  cur0:9.6, cur1:10.5, click:10.5,
+  reel0:10.7, reel1:11.8, play:11.1
 };
 const vid=$('vid');
 let endT=null;   /* čas (s) kdy video dohrálo -> reel a pozadí zmizí */
